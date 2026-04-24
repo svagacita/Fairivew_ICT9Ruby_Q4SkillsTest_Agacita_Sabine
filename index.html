@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Q4 Skills Test</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,100..900;1,100..900&family=Poppins&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+  margin: 0;
+  height: 100vh;
+  font-family: Jost;
+  background: #f3f4f6;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  
+}
+form{
+      width: 350px;
+  background: #ffffff;
+  border-radius: 20px;
+  padding: 30px 25px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+  text-align: center;
+}
+
+    </style>
+</head>
+<body>
+
+    <div>
+        <form>
+
+           <h2>Login Form</h2>
+        <label for="uname">Username</label>
+            <br>
+            <input type="text" id="uname" class="form-control" placeholder="Enter here" required>
+            <br>  
+
+        <label for="pwd">Password</label>
+            <br>
+            <input type="password" id="pwd" class="form-control" placeholder="Enter here" required>
+            <br> 
+        
+       
+
+        
+
+  <input type="checkbox" checked
+    onclick="
+      if(this.checked){
+        document.getElementById('msg').innerText = 'Stay logged in';
+      } else {
+        document.getElementById('msg').innerText = 'Not staying logged in';
+      }
+    ">
+
+  <span id="msg">Stay logged in</span>
+  <br>
+  <br>
+
+
+
+
+        <a href="notebooks.html">
+  <input type="button" name="button" id="loginBTN" value="Login"
+  class="btn btn-info rounded-5">
+</a>
+
+         <input type="reset" name="button" id="cancel" value="Cancel" class="btn btn-info rounded-5" >
+
+         
+        </form>
+        </div>
+
+        <script>
+            let attempt_counter = 0;
+
+        function authenticate(){
+            let username = document.getElementById("uname").value;
+            let pwd = document.getElementById("pwd").value;
+            let granted = "Welcome " + username + "!";
+            let denied = "Access denied. Account locked after 3 attempts!";
+
+        while (attempt_counter < 3) {
+        if (username === "mrbeast67" && pwd === "12345678") {
+            alert(granted);
+            attempt_counter = 0; // reset attempts after successful login
+            document.getElementById("display").innerHTML = "";
+            window.location.href = "index.html";
+
+            break; // stop loop
+        }
+
+        else {
+            attempt_counter++;
+            document.getElementById("display").innerHTML =
+                "Incorrect username and/or password. Attempt " + attempt_counter + " of 3 ";
+            break; // stop loop for this click
+        }
+
+        }
+        if (attempt_counter >= 3) {
+                alert(denied);
+                document.getElementById("loginBTN").disabled = true; // disable button
+            }
+        }
+        </script>
+
+   
+
+    
+</body>
+</html>
