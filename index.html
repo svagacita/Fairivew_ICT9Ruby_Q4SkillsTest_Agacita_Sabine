@@ -16,10 +16,14 @@
   display: flex;
   justify-content: center;
   align-items: center;
+   background-image: url(https://static.vecteezy.com/system/resources/thumbnails/010/082/273/small/abstract-gradient-blue-light-background-free-vector.jpg);
+   background-repeat: no-repeat;
+    background-size: cover;      
+    
   
 }
 form{
-      width: 350px;
+      width: 450px;
   background: #ffffff;
   border-radius: 20px;
   padding: 30px 25px;
@@ -33,6 +37,7 @@ form{
 
     <div>
         <form>
+            <h1 style="color: rgb(164, 204, 234);">AGACITA ACADEMY</h1>
 
            <h2>Login Form</h2>
         <label for="uname">Username</label>
@@ -65,10 +70,9 @@ form{
 
 
 
-        <a href="notebooks.html">
-  <input type="button" name="button" id="loginBTN" value="Login"
-  class="btn btn-info rounded-5">
-</a>
+       
+  <input type="button" name="button" id="loginBTN" value="Login" class="btn btn-info rounded-5" onclick="autheticate()">
+
 
          <input type="reset" name="button" id="cancel" value="Cancel" class="btn btn-info rounded-5" >
 
@@ -90,8 +94,7 @@ form{
             alert(granted);
             attempt_counter = 0; // reset attempts after successful login
             document.getElementById("display").innerHTML = "";
-            window.location.href = "index.html";
-
+            window.location.href = "notebooks.html";
             break; // stop loop
         }
 
